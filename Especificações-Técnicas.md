@@ -20,6 +20,8 @@ Requisitos técnicos que o Ponto Helô deve cumprir antes do uso real. Cada item
 | Servidor | Express (`server.ts`) | Supabase Edge Functions com JWT |
 | Banco | Supabase Postgres + parte no `localStorage` | Supabase Postgres + PostGIS, RLS em todas as tabelas |
 | Notificações | Nenhuma entre aparelhos | Firebase Cloud Messaging |
+| Mapa | Leaflet + OpenStreetMap | `react-native-maps` com Google Maps ([#80](https://github.com/pibicjrlu2026-byte/ponto-Hel-/issues/80)) |
+| Build e publicação | Manual | EAS Build e EAS Submit ([#79](https://github.com/pibicjrlu2026-byte/ponto-Hel-/issues/79)), detalhes em [[Publicação no Android]] |
 
 A comparação de provedores está em [[Estudo de Viabilidade de Infraestrutura]].
 

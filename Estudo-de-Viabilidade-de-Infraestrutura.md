@@ -57,7 +57,8 @@ Comparação das opções de nuvem para banco de dados, login, gestão de usuár
 | **Azure for Students** | US$ 100 por 12 meses, sem cartão (18+) | Só para orientadores/universitários |
 | **AWS Free Tier / Nonprofit Credits** | Créditos para ONGs (até US$ 5 mil/ano) | Exige ONG parceira formal |
 | **GitHub Education** | Student Developer Pack (13+) | Copilot, hospedagem e ofertas de parceiros para os estudantes |
-| **Expo EAS** | Builds gratuitos com fila | Gerar o app Android/iOS |
+| **Expo EAS** | 15 builds Android e 15 iOS por mês, fila de baixa prioridade | Gerar o app Android/iOS ([[Publicação no Android]]) |
+| **Google Maps Platform** | Exibição do mapa no Android sem limite; rotas com cota mensal | Mapa do app; exige conta de faturamento |
 
 ## Recomendação
 
