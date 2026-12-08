@@ -38,6 +38,8 @@ Os seis valores `EXPO_PUBLIC_FIREBASE_*` identificam o projeto e não são senha
 
 ## Contas de teste
 
+Lista completa e como usar: [[Usuários de Teste]].
+
 CPFs gerados aleatoriamente, só com dígitos verificadores válidos.
 
 | Conta | CPF | Senha | UID |
