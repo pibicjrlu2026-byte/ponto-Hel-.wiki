@@ -104,4 +104,8 @@ O ID é `{chave}_{destinatário}`: repetir o pedido não duplica. Quem recebe s�
 
 Console do Firebase → Firestore → Regras → colar o conteúdo de `mobile/firebase/firestore.rules` → Publicar. Ou, com a Firebase CLI: `firebase deploy --only firestore:rules` dentro de `mobile/firebase`.
 
+## Arquitetura alvo em PostgreSQL
+
+Para escala e analytics, a arquitetura completa em PostgreSQL (PostGIS, pgvector, criptografia por envelope, RBAC com auditoria imutável, sessões com hash, "aberto agora" com feriados, particionamento hot/cold, LGPD e ETL/ELT) está em [`docs/arquitetura-dados`](https://github.com/pibicjrlu2026-byte/ponto-Hel-/tree/main/docs/arquitetura-dados): diagrama e decisões no README, DDL em `schema.sql` e consultas de referência em `queries.sql`.
+
 Ver também: [[Chaves e Configuração]], [[Especificações Técnicas]].
