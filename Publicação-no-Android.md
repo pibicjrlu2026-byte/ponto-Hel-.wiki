@@ -1,25 +1,24 @@
 O que é preciso para o Ponto Helô chegar à Google Play. Trabalho acompanhado nas issues [#79](https://github.com/pibicjrlu2026-byte/ponto-Hel-/issues/79) (build e publicação, **prioridade alta**) e [#80](https://github.com/pibicjrlu2026-byte/ponto-Hel-/issues/80) (mapa).
 
-**Atualizado em:** 03/12/2026. Preços e cotas mudam; confira os links oficiais antes de decidir.
+**Atualizado em:** 07/12/2026. Preços e cotas mudam; confira os links oficiais antes de decidir.
+
+**APK de teste:** https://github.com/pibicjrlu2026-byte/ponto-Hel-/releases/download/apk-latest/ponto-helo.apk (gerado pelo [workflow](https://github.com/pibicjrlu2026-byte/ponto-Hel-/actions/workflows/ci.yml) a cada push na `main`; uma tag `v*` gera uma versão numerada). Chaves: [[Chaves e Configuração]].
 
 ## Decisões
 
-| Tema | Escolha |
+| Tema | Escolha (em uso) |
 |---|---|
-| Framework | React Native + Expo, TypeScript strict |
+| Framework | React Native + Expo (SDK 58), TypeScript strict |
 | Navegação | Expo Router |
-| Visual | NativeWind |
-| Mapa | `react-native-maps` com **Google Maps** |
-| Rota até o ponto | Abrir a navegação do app Google Maps (sem custo) |
-| Ponto mais próximo | Cálculo no Supabase com PostGIS |
-| Localização | `expo-location` + `expo-task-manager` |
-| Login e dados | Supabase (Auth, Postgres, Edge Functions) |
-| Notificações | `expo-notifications` + Firebase Cloud Messaging |
-| Biometria | `expo-local-authentication` |
+| Mapa | Google Maps (`react-native-maps`) quando o build tem `GOOGLE_MAPS_ANDROID_KEY`; senão MapLibre + OpenStreetMap |
+| Rota até o ponto | Linha no mapa + abrir a navegação do app de mapas (sem custo) |
+| Ponto mais próximo | Calculado na API (`GET /api/points?lat=&lng=`) e no app como reserva |
+| Localização | `expo-location`, em lotes a cada 25 m durante o alerta |
+| Login e dados | Firebase Auth (CPF + senha) e Cloud Firestore ([[Banco de Dados]]) |
+| Servidor | Vercel Functions ([`backend/`](https://github.com/pibicjrlu2026-byte/ponto-Hel-/tree/main/backend)) |
+| Notificações | `expo-notifications` + Firebase Cloud Messaging, enviadas pela API |
 | Segredos no aparelho | `expo-secure-store` |
-| Cache e offline | TanStack Query com persistência |
-| Erros em produção | Sentry |
-| Build e publicação | EAS Build, EAS Submit, EAS Update |
+| Build e publicação | GitHub Actions (`expo prebuild` + Gradle), APK nas Releases. EAS fica para a loja |
 
 ## EAS Build no plano gratuito
 
@@ -44,7 +43,8 @@ Perfis: `development` (apk para a equipe), `preview` (apk para testes sem loja) 
 - Exibir o mapa no Android (Maps SDK for Android) é gratuito, sem limite de carregamentos.
 - Rotas desenhadas dentro do app (Routes API) têm cota gratuita mensal; acima dela há cobrança. Por isso a rota abre no app Google Maps.
 - O Google Cloud pede conta de faturamento com cartão mesmo no uso gratuito. Configurar alerta de orçamento e limite diário de cota.
-- Chave restrita ao pacote do app e às SHA-1 de assinatura, guardada nos segredos do EAS.
+- Chave restrita ao pacote do app e às SHA-1 de assinatura, guardada no secret `GOOGLE_MAPS_ANDROID_KEY` do GitHub. Passo a passo em [[Chaves e Configuração]].
+- Sem a chave, o APK sai com OpenStreetMap e funciona igual.
 
 ## Google Play
 

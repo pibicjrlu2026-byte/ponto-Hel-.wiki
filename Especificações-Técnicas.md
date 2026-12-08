@@ -1,6 +1,6 @@
 Requisitos técnicos que o Ponto Helô deve cumprir antes do uso real. Cada item aponta a issue onde o trabalho é acompanhado.
 
-**Atualizado em:** 03/12/2026
+**Atualizado em:** 07/12/2026
 
 **Legenda:** `[atual]` já existe no código; `[alvo]` ainda precisa ser feito.
 
@@ -14,14 +14,16 @@ Requisitos técnicos que o Ponto Helô deve cumprir antes do uso real. Cada item
 
 ## 2. Arquitetura
 
-| | Hoje `[atual]` | Alvo `[alvo]` |
+| | Hoje `[atual]` | Próximo passo `[alvo]` |
 |---|---|---|
-| Cliente | Web em React 19 + Vite | App em React Native + Expo ([#52](https://github.com/pibicjrlu2026-byte/ponto-Hel-/issues/52)) |
-| Servidor | Express (`server.ts`) | Supabase Edge Functions com JWT |
-| Banco | Supabase Postgres + parte no `localStorage` | Supabase Postgres + PostGIS, RLS em todas as tabelas |
-| Notificações | Nenhuma entre aparelhos | Firebase Cloud Messaging |
-| Mapa | Leaflet + OpenStreetMap | `react-native-maps` com Google Maps ([#80](https://github.com/pibicjrlu2026-byte/ponto-Hel-/issues/80)) |
-| Build e publicação | Manual | EAS Build e EAS Submit ([#79](https://github.com/pibicjrlu2026-byte/ponto-Hel-/issues/79)), detalhes em [[Publicação no Android]] |
+| Cliente | App Android em React Native + Expo, TypeScript strict ([#52](https://github.com/pibicjrlu2026-byte/ponto-Hel-/issues/52)). O protótipo web antigo está em `web/` | iOS |
+| Servidor | API em Vercel Functions ([`backend/`](https://github.com/pibicjrlu2026-byte/ponto-Hel-/tree/main/backend)), ID token do Firebase | Fila para reenvio de push |
+| Banco | Cloud Firestore em São Paulo, regras testadas no emulador ([[Banco de Dados]]) | Backup diário |
+| Notificações | Firebase Cloud Messaging, enviado pela API em segundo plano | APNs (iPhone) |
+| Mapa | Google Maps com chave; OpenStreetMap (MapLibre) sem chave ([#80](https://github.com/pibicjrlu2026-byte/ponto-Hel-/issues/80)) | — |
+| Build e publicação | GitHub Actions gera o APK e publica nas [Releases](https://github.com/pibicjrlu2026-byte/ponto-Hel-/releases) ([#79](https://github.com/pibicjrlu2026-byte/ponto-Hel-/issues/79)), detalhes em [[Publicação no Android]] | Google Play |
+
+Chaves e onde configurar: [[Chaves e Configuração]].
 
 A comparação de provedores está em [[Estudo de Viabilidade de Infraestrutura]].
 
@@ -56,7 +58,8 @@ Problemas de segurança já encontrados no código estão nas issues marcadas co
 
 ## 6. CI e governança
 
-- **Pipeline** ([#66](https://github.com/pibicjrlu2026-byte/ponto-Hel-/issues/66)): `tsc` em modo strict, build, testes, `npm audit`, varredura de segredos, ZAP e axe-core a cada PR; Dependabot semanal; `main` protegida.
+- **Pipeline atual** `[atual]`: tipos, testes do app e da API, testes das regras do Firestore e **cobertura de testes** no resumo de cada execução e nos selos do README.
+- **Pipeline completo** ([#66](https://github.com/pibicjrlu2026-byte/ponto-Hel-/issues/66)): `tsc` em modo strict, build, testes, `npm audit`, varredura de segredos, ZAP e axe-core a cada PR; Dependabot semanal; `main` protegida.
 - **Repositório** ([#78](https://github.com/pibicjrlu2026-byte/ponto-Hel-/issues/78)): `SECURITY.md` com canal privado, `CODEOWNERS`, template de PR, licença, backup diário do banco, monitoramento de erros e 2FA para quem administra.
 - **LGPD** ([#77](https://github.com/pibicjrlu2026-byte/ponto-Hel-/issues/77)): dados em São Paulo (`sa-east-1`), exclusão de conta pela própria usuária, anonimização após 12 meses, registro da versão do consentimento e plano de resposta a incidentes conforme o art. 48.
 
