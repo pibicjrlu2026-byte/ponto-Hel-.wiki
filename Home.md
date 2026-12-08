@@ -12,6 +12,7 @@ Wiki do **Ponto Helô — Mapeando Proteção**.
 
 ## Páginas
 
+- [[Histórias de Usuário]]: cadastro, autenticação, disfarce, rota e feedback, com critérios de aceite.
 - [[Banco de Dados]]: coleções do Firestore, campos, regras de acesso e o que só a API grava.
 - [[Chaves e Configuração]]: cada chave, de onde vem e onde cadastrar (GitHub, Vercel, `.env`), contas de teste.
 - [[Especificações Técnicas]]: requisitos de arquitetura, segurança, acessibilidade, CI e LGPD.
